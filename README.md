@@ -1,58 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dashboard Pola Keluhan Ulasan Google Maps — Universitas Dinamika
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek UAS Big Data: topic modeling (LDA vs BERTopic) atas ulasan Google Maps Universitas Dinamika, disajikan lewat dashboard Laravel. Spesifikasi lengkap ada di `docs/overview.md` (tidak ikut git — lihat catatan di bawah), rencana eksekusi di `docs/plan.md`.
 
-## About Laravel
+## Arsitektur singkat
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+JSON → Import (Laravel) → reviews_raw → Cleaning → reviews_clean
+                                              │
+                        ┌─────────────────────┴─────────────────────┐
+                 Queue → ml/run_lda.py                  Queue → ml/run_bertopic.py
+                        └─────────────────────┬─────────────────────┘
+                                       topic_runs · topics · topic_documents
+                                                      │
+                                         Dashboard Laravel (/, ?view=lda|bertopic|compare)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Setup dari nol
 
-## Contributing
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite   # proyek ini pakai DB_CONNECTION=sqlite
+php artisan migrate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Python untuk LDA/BERTopic (opsional sampai siap jalankan pipeline nyata —
+# lihat catatan di bawah, paket ini belum pernah di-pip-install di repo ini)
+python3 -m venv ml/.venv
+source ml/.venv/bin/activate
+pip install -r ml/requirements.txt
+```
 
-## Code of Conduct
+Buat akun admin (tidak ada seeder data dummy — hanya akun login):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan tinker
+>>> \App\Models\User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => \Hash::make('ganti-password-ini')]);
+```
 
-## Security Vulnerabilities
+## Menjalankan demo end-to-end
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# 1. Import dataset asli (976 ulasan)
+php artisan reviews:import storage/app/sources/ulasan-dinamika-2026-10-28.json
 
-## License
+# 2. Cleaning (idempoten — aman dijalankan ulang)
+php artisan reviews:clean
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 3. Bangun korpus LDA + BERTopic
+php artisan tinker
+>>> app(\App\Services\CorpusBuilderService::class)->build();
+
+# 4. Jalankan queue worker (dibutuhkan untuk training LDA/BERTopic)
+php artisan queue:work
+
+# 5. Login sebagai admin di /login, lalu trigger training lewat POST /topic-runs
+#    (algorithm=lda, k=..., seed=...) atau (algorithm=bertopic, min_topic_size=..., seed=...)
+
+# 6. Buka dashboard
+php artisan serve
+# http://localhost:8000/?view=compare
+```
+
+Hasil setiap run tersimpan permanen di `topic_runs`/`topics`/`topic_documents` — demo berikutnya tidak perlu training ulang, dashboard langsung membaca run yang `is_active=true` per algoritma.
+
+## Menjalankan test
+
+```bash
+php artisan test
+```
+
+93 test (import, cleaning, korpus, topic modeling via `Process::fake()`, evaluasi, dashboard, rename topik, auth) — semua harus hijau sebelum demo.
+
+## Catatan status implementasi
+
+- **Python (`ml/requirements.txt`) belum pernah di-`pip install` dan belum pernah dijalankan nyata** terhadap dataset asli — skrip `ml/run_lda.py` dan `ml/run_bertopic.py` sudah lolos smoke-test fail-fast (argumen invalid, file tidak ada) dan seluruh integrasi Laravel-nya diuji via `Process::fake()`, tapi belum divalidasi end-to-end dengan gensim/BERTopic sungguhan. **Lakukan ini sebelum UAS**, idealnya juga menjalankan `--search` (K=3..10) dan ≥3 seed untuk mengisi `docs/evaluation-notes.md`.
+- `docs/evaluation-notes.md` masih berisi placeholder `_TODO_` — wajib diisi manual setelah pipeline nyata dijalankan (bukan digenerate otomatis, sesuai keputusan di `docs/plan.md`).
+- `docs/` ada di `.gitignore` (keputusan sadar, bukan bug) — artinya `overview.md`, `plan.md`, `feature-documentation.md`, `evaluation-notes.md` **tidak ikut ter-commit**. Jika dosen butuh dokumen ini di repo yang dinilai, keluarkan baris `/docs/` dari `.gitignore` atau commit dokumen itu secara eksplisit.
+- Penyamaran nama dosen/staf (`App\Support\NamesMasker::maskStaffMentions`) adalah heuristik berbasis kata sapaan (Dosen/Pak/Bu/Prof) karena tidak ada direktori staf terverifikasi — lihat `docs/overview.md` §14 Pertanyaan Terbuka.
+
+## Struktur kode penting
+
+| Area | Lokasi |
+|---|---|
+| Import & cleaning | `app/Services/ReviewImportService.php`, `app/Services/ReviewCleaningService.php` |
+| Korpus | `app/Services/CorpusBuilderService.php` |
+| Skrip Python | `ml/run_lda.py`, `ml/run_bertopic.py`, `ml/common/` |
+| Orkestrasi training | `app/Jobs/RunTopicModelingJob.php`, `app/Http/Controllers/TopicRunController.php` |
+| Evaluasi | `app/Services/TopicEvaluationService.php` |
+| Dashboard | `app/Http/Controllers/DashboardController.php`, `resources/views/dashboard/index.blade.php` |
+| Auth minimal | `app/Http/Controllers/AuthController.php`, `resources/views/auth/login.blade.php` |

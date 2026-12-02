@@ -1,0 +1,183 @@
+{
+  "source": "fixture-edge-cases",
+  "crawledAt": "2026-10-28",
+  "total": 22,
+  "reviews": [
+    {
+      "index": 1,
+      "name": "Siti Rahma",
+      "rating": 5,
+      "date": "",
+      "text": "Bagus",
+      "avatar": "https://example.com/a1.jpg"
+    },
+    {
+      "index": 2,
+      "name": "Budi Santoso",
+      "rating": 5,
+      "date": "",
+      "text": "Bagus",
+      "avatar": "https://example.com/a2.jpg"
+    },
+    {
+      "index": 3,
+      "name": "Reviewer Null Rating",
+      "rating": null,
+      "date": "",
+      "text": "Lumayan bagus kampusnya",
+      "avatar": "https://example.com/a3.jpg"
+    },
+    {
+      "index": 4,
+      "name": "Reviewer Invalid High",
+      "rating": 6,
+      "date": "",
+      "text": "Rating aneh tapi teks normal",
+      "avatar": "https://example.com/a4.jpg"
+    },
+    {
+      "index": 5,
+      "name": "Reviewer Invalid Zero",
+      "rating": 0,
+      "date": "",
+      "text": "Rating nol tidak valid",
+      "avatar": "https://example.com/a5.jpg"
+    },
+    {
+      "index": 6,
+      "name": "Reviewer Empty Text",
+      "rating": 4,
+      "date": "",
+      "text": "",
+      "avatar": "https://example.com/a6.jpg"
+    },
+    {
+      "index": 7,
+      "name": "Reviewer Whitespace Text",
+      "rating": 3,
+      "date": "",
+      "text": "   ",
+      "avatar": "https://example.com/a7.jpg"
+    },
+    {
+      "index": 8,
+      "name": "Anwar Sofyan",
+      "rating": 5,
+      "date": "",
+      "text": "Hi kak, terima kasih untuk reviewnya 🙏 semoga mendapatkan pengalaman yang berkesan di Universitas Dinamika (Stikom Surabaya) ☺️ …",
+      "avatar": "https://example.com/a8.jpg"
+    },
+    {
+      "index": 9,
+      "name": "Reviewer Thanks Not Reply",
+      "rating": 5,
+      "date": "",
+      "text": "Terima kasih Universitas Dinamika atas pengalaman kuliah yang luar biasa selama ini!",
+      "avatar": "https://example.com/a9.jpg"
+    },
+    {
+      "index": 10,
+      "name": "Reviewer Mentions Campus",
+      "rating": 4,
+      "date": "",
+      "text": "Universitas Dinamika (Stikom Surabaya) kampus yang nyaman untuk belajar",
+      "avatar": "https://example.com/a10.jpg"
+    },
+    {
+      "index": 11,
+      "name": "Reviewer Emoji Only",
+      "rating": 5,
+      "date": "",
+      "text": "😀👍❤️!!!",
+      "avatar": "https://example.com/a11.jpg"
+    },
+    {
+      "index": 12,
+      "name": "John Smith",
+      "rating": 5,
+      "date": "",
+      "text": "Great campus, amazing lecturers and facilities. Highly recommended for IT students.",
+      "avatar": "https://example.com/a12.jpg"
+    },
+    {
+      "index": 13,
+      "name": "Reviewer Mixed Lang",
+      "rating": 4,
+      "date": "",
+      "text": "Overall oke lah, lumayan good untuk kuliah di Surabaya",
+      "avatar": "https://example.com/a13.jpg"
+    },
+    {
+      "index": 14,
+      "name": "Reviewer Negative High Rating",
+      "rating": 5,
+      "date": "",
+      "text": "Parkir susah banget, dosen sering telat, tapi yaudah dikasih bintang 5 aja",
+      "avatar": "https://example.com/a14.jpg"
+    },
+    {
+      "index": 15,
+      "name": "Reviewer Long Text",
+      "rating": 4,
+      "date": "",
+      "text": "Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus i\nni sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sangat bagus untuk belajar dan berkembang, dosen-dosennya ramah dan fasilitas memadai. Kampus ini sanga\nt bagus untuk belajar dan berkemban",
+      "avatar": "https://example.com/a15.jpg"
+    },
+    {
+      "index": 15,
+      "name": "Reviewer Duplicate Index",
+      "rating": 3,
+      "date": "",
+      "text": "Teks berbeda tapi index duplikat dengan baris sebelumnya",
+      "avatar": "https://example.com/a15b.jpg"
+    },
+    {
+      "index": 17,
+      "name": "Reviewer Slang",
+      "rating": 5,
+      "date": "",
+      "text": "Bagusss bangeettt kampusnyaa",
+      "avatar": "https://example.com/a17.jpg"
+    },
+    {
+      "index": 18,
+      "name": "Reviewer With URL",
+      "rating": 4,
+      "date": "",
+      "text": "Info lengkap bisa dicek di https://dinamika.ac.id/info kampusnya bagus",
+      "avatar": "https://example.com/a18.jpg"
+    },
+    {
+      "index": 19,
+      "name": "Reviewer With Script",
+      "rating": 2,
+      "date": "",
+      "text": "<script>alert('xss')</script> pelayanan kurang baik",
+      "avatar": "https://example.com/a19.jpg"
+    },
+    {
+      "index": 20,
+      "name": "Reviewer Mentions Staff",
+      "rating": 1,
+      "date": "",
+      "text": "Dosen Bambang Suprapto kurang jelas menyampaikan materi kuliah",
+      "avatar": "https://example.com/a20.jpg"
+    },
+    {
+      "index": 21,
+      "name": "Reviewer Null Text",
+      "rating": 5,
+      "date": "",
+      "text": null,
+      "avatar": "https://example.com/a21.jpg"
+    },
+    {
+      "index": 22,
+      "name": "Reviewer One Star Complaint",
+      "rating": 1,
+      "date": "",
+      "text": "Parkir sangat sempit dan sering penuh, tolong diperbaiki sistem parkirnya",
+      "avatar": "https://example.com/a22.jpg"
+    }
+  ]
+}
