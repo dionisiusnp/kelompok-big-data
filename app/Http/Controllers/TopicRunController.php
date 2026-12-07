@@ -8,17 +8,22 @@ use App\Jobs\RunTopicModelingJob;
 use App\Models\DatasetVersion;
 use App\Models\TopicRun;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 
 class TopicRunController extends Controller
 {
-    public function store(StoreTopicRunRequest $request): JsonResponse
+    public function store(StoreTopicRunRequest $request): JsonResponse|RedirectResponse
     {
         $algorithm = $request->input('algorithm');
 
         try {
             $this->guardNoActiveRun($algorithm);
         } catch (DuplicateRunException $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            if ($request->wantsJson()) {
+                return response()->json(['message' => $e->getMessage()], 422);
+            }
+
+            return redirect()->route('admin.index')->with('error', $e->getMessage());
         }
 
         $datasetVersion = DatasetVersion::latest('id')->first();
@@ -43,7 +48,14 @@ class TopicRunController extends Controller
 
         RunTopicModelingJob::dispatch($run->id);
 
-        return response()->json(['message' => 'Run dijadwalkan.', 'run' => $run], 202);
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'Run dijadwalkan.', 'run' => $run], 202);
+        }
+
+        return redirect()->route('admin.index')->with(
+            'success',
+            "Run #{$run->id} ({$algorithm}) dijadwalkan. Pastikan `php artisan queue:work` jalan supaya terproses."
+        );
     }
 
     private function guardNoActiveRun(string $algorithm): void

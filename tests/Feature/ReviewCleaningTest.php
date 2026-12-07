@@ -202,7 +202,76 @@ class ReviewCleaningTest extends TestCase
         $response = $this->getJson('/data-quality');
 
         $response->assertOk();
-        $response->assertJsonStructure(['total_raw', 'no_text', 'clean_breakdown', 'rating_distribution']);
+        $response->assertJsonStructure(['total_raw', 'no_text', 'clean_breakdown', 'rating_text_mismatch', 'rating_distribution']);
         $this->assertSame(22, $response->json('total_raw'));
+    }
+
+    public function test_edge_high_rating_with_empty_text_flagged_as_mismatch(): void
+    {
+        $this->importEdgeFixture();
+
+        $stats = app(ReviewCleaningService::class)->clean();
+
+        // "Reviewer Emoji Only": rating 5, text becomes empty after cleaning (emoji/punctuation only)
+        $raw = ReviewRaw::where('reviewer_name', 'Reviewer Emoji Only')->first();
+        $clean = ReviewClean::where('raw_id', $raw->id)->first();
+
+        $this->assertSame('empty_text', $clean->rating_text_signal);
+        $this->assertSame(1, $stats['rating_mismatch_empty']);
+    }
+
+    public function test_edge_high_rating_with_short_text_flagged_as_mismatch(): void
+    {
+        $this->importEdgeFixture();
+
+        $stats = app(ReviewCleaningService::class)->clean();
+
+        // "Siti Rahma" and "Budi Santoso": rating 5, text "Bagus" (1 word) — both flagged
+        // regardless of one being marked 'duplicate' (rating_text_signal is independent of dedup).
+        $siti = ReviewRaw::where('reviewer_name', 'Siti Rahma')->first();
+        $budi = ReviewRaw::where('reviewer_name', 'Budi Santoso')->first();
+
+        $this->assertSame('short_text', ReviewClean::where('raw_id', $siti->id)->first()->rating_text_signal);
+        $this->assertSame('short_text', ReviewClean::where('raw_id', $budi->id)->first()->rating_text_signal);
+        $this->assertSame(2, $stats['rating_mismatch_short']);
+    }
+
+    public function test_edge_owner_reply_rows_marked_not_applicable(): void
+    {
+        $this->importEdgeFixture();
+
+        app(ReviewCleaningService::class)->clean();
+
+        $raw = ReviewRaw::where('reviewer_name', 'Anwar Sofyan')->first();
+        $clean = ReviewClean::where('raw_id', $raw->id)->first();
+
+        $this->assertSame('not_applicable', $clean->rating_text_signal);
+    }
+
+    public function test_edge_high_rating_with_substantial_text_is_consistent(): void
+    {
+        $this->importEdgeFixture();
+
+        app(ReviewCleaningService::class)->clean();
+
+        // "Reviewer Negative High Rating": rating 5 but long, substantive text — not a mismatch
+        // just because the sentiment is critical; mismatch is only about missing/short text.
+        $raw = ReviewRaw::where('reviewer_name', 'Reviewer Negative High Rating')->first();
+        $clean = ReviewClean::where('raw_id', $raw->id)->first();
+
+        $this->assertSame('consistent', $clean->rating_text_signal);
+    }
+
+    public function test_edge_low_rating_never_flagged_regardless_of_text_length(): void
+    {
+        $this->importEdgeFixture();
+
+        app(ReviewCleaningService::class)->clean();
+
+        // "Reviewer One Star Complaint": rating 1 — mismatch signal only applies to high ratings.
+        $raw = ReviewRaw::where('reviewer_name', 'Reviewer One Star Complaint')->first();
+        $clean = ReviewClean::where('raw_id', $raw->id)->first();
+
+        $this->assertSame('consistent', $clean->rating_text_signal);
     }
 }

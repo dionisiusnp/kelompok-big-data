@@ -101,7 +101,7 @@ class CorpusBuilderService
         ];
     }
 
-    private function tokenizeForLda(string $textClean): array
+    public function tokenizeForLda(string $textClean): array
     {
         $words = preg_split('/\s+/u', trim($textClean), -1, PREG_SPLIT_NO_EMPTY);
 
@@ -110,6 +110,11 @@ class CorpusBuilderService
         });
 
         return array_values($tokens);
+    }
+
+    public function isMeaningfulForLda(array $tokens): bool
+    {
+        return count($tokens) >= self::MIN_MEANINGFUL_TOKENS;
     }
 
     private function writeCorpusFile(string $relativePath, array $lines): void

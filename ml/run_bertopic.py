@@ -19,7 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common.io import read_jsonl, emit_result, fail  # noqa: E402
-from common.stopwords_id import tokenize  # noqa: E402
+from common.stopwords_id import STOPWORDS, tokenize  # noqa: E402
 
 DEFAULT_EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 
@@ -106,6 +106,7 @@ def main():
     try:
         from bertopic import BERTopic
         from hdbscan import HDBSCAN
+        from sklearn.feature_extraction.text import CountVectorizer
         from umap import UMAP
 
         embedding_model = load_embedding_model(args.embedding_model)
@@ -113,10 +114,20 @@ def main():
         umap_model = UMAP(random_state=args.seed)
         hdbscan_model = HDBSCAN(min_cluster_size=args.min_topic_size, prediction_data=True)
 
+        # c-TF-IDF keyword extraction otherwise keeps Indonesian function
+        # words ("dan", "yang", "di") as top keywords — reuse the same
+        # stopword list + min-token-length rule LDA uses (FR-6: tokenisasi
+        # yang sama untuk kedua model) so topic keywords are interpretable.
+        vectorizer_model = CountVectorizer(
+            stop_words=list(STOPWORDS),
+            token_pattern=r"(?u)\b[a-zA-Z]{3,}\b",
+        )
+
         topic_model = BERTopic(
             embedding_model=embedding_model,
             umap_model=umap_model,
             hdbscan_model=hdbscan_model,
+            vectorizer_model=vectorizer_model,
             min_topic_size=args.min_topic_size,
             calculate_probabilities=False,
         )

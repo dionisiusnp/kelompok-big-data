@@ -18,6 +18,11 @@ class DataQualityController extends Controller
             ->groupBy('quality_flag')
             ->pluck('total', 'quality_flag');
 
+        $ratingTextMismatch = ReviewClean::query()
+            ->selectRaw('rating_text_signal, count(*) as total')
+            ->groupBy('rating_text_signal')
+            ->pluck('total', 'rating_text_signal');
+
         $ratingDistribution = ReviewRaw::query()
             ->whereNotNull('rating')
             ->selectRaw('rating, count(*) as total')
@@ -29,6 +34,7 @@ class DataQualityController extends Controller
             'total_raw' => $totalRaw,
             'no_text' => $noText,
             'clean_breakdown' => $breakdown,
+            'rating_text_mismatch' => $ratingTextMismatch,
             'rating_distribution' => $ratingDistribution,
         ]);
     }

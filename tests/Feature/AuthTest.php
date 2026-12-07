@@ -20,7 +20,7 @@ class AuthTest extends TestCase
             'password' => 'secret123',
         ]);
 
-        $response->assertRedirect(route('dashboard.index'));
+        $response->assertRedirect(route('admin.index'));
         $this->assertAuthenticatedAs($user);
     }
 

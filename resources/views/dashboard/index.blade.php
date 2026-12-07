@@ -201,10 +201,6 @@
           <div style="font-size:12px; color:#9CA3AF; margin-bottom:6px;">Seri — selisih di bawah ambang signifikan.</div>
         @endif
       @endforeach
-
-      <div style="margin-top:14px; background:#F7F6F1; border:1px solid #E5E3DD; border-radius:12px; padding:14px 16px; font-size:13px; color:#4B5563;">
-        <span style="font-weight:700;">Insight: </span>Lihat narasi lengkap di <code>docs/evaluation-notes.md</code> — ditulis manual oleh tim berdasarkan hasil nyata.
-      </div>
     @elseif($singleRunEvaluation)
       <div class="grid-topics">
         <div class="card" style="padding:14px 16px;">

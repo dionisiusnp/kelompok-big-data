@@ -16,6 +16,7 @@ class ReviewClean extends Model
         'rating',
         'is_reply_removed',
         'quality_flag',
+        'rating_text_signal',
     ];
 
     protected $casts = [

@@ -103,6 +103,13 @@ class RunTopicModelingJob implements ShouldQueue
         $run->update(['is_active' => true]);
     }
 
+    private function pythonBin(): string
+    {
+        $venvPython = base_path('ml/.venv/bin/python3');
+
+        return is_file($venvPython) ? $venvPython : 'python3';
+    }
+
     private function buildArgv(TopicRun $run, DatasetVersion $datasetVersion): array
     {
         $params = $run->params;
@@ -111,7 +118,7 @@ class RunTopicModelingJob implements ShouldQueue
             $corpusPath = storage_path("app/corpus/lda_{$datasetVersion->id}.jsonl");
 
             $argv = [
-                'python3', base_path('ml/run_lda.py'),
+                $this->pythonBin(), base_path('ml/run_lda.py'),
                 '--corpus', $corpusPath,
                 '--seed', (string) $run->seed,
                 '--dataset-version', (string) $datasetVersion->id,
@@ -134,7 +141,7 @@ class RunTopicModelingJob implements ShouldQueue
         $corpusPath = storage_path("app/corpus/bertopic_{$datasetVersion->id}.jsonl");
 
         return [
-            'python3', base_path('ml/run_bertopic.py'),
+            $this->pythonBin(), base_path('ml/run_bertopic.py'),
             '--corpus', $corpusPath,
             '--min-topic-size', (string) $params['min_topic_size'],
             '--seed', (string) $run->seed,
