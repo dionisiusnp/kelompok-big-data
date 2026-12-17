@@ -41,8 +41,8 @@ php artisan tinker
 ## Menjalankan demo end-to-end
 
 ```bash
-# 1. Import dataset asli (976 ulasan)
-php artisan reviews:import storage/app/sources/ulasan-dinamika-2026-10-28.json
+# 1. Import dataset asli (995 ulasan, dengan tanggal — lihat docs/feature-documentation.md §10)
+php artisan reviews:import storage/app/sources/ulasan_fix.json
 
 # 2. Cleaning (idempoten — aman dijalankan ulang)
 php artisan reviews:clean
@@ -74,10 +74,12 @@ php artisan test
 
 ## Catatan status implementasi
 
-- **Python (`ml/requirements.txt`) belum pernah di-`pip install` dan belum pernah dijalankan nyata** terhadap dataset asli — skrip `ml/run_lda.py` dan `ml/run_bertopic.py` sudah lolos smoke-test fail-fast (argumen invalid, file tidak ada) dan seluruh integrasi Laravel-nya diuji via `Process::fake()`, tapi belum divalidasi end-to-end dengan gensim/BERTopic sungguhan. **Lakukan ini sebelum UAS**, idealnya juga menjalankan `--search` (K=3..10) dan ≥3 seed untuk mengisi `docs/evaluation-notes.md`.
-- `docs/evaluation-notes.md` masih berisi placeholder `_TODO_` — wajib diisi manual setelah pipeline nyata dijalankan (bukan digenerate otomatis, sesuai keputusan di `docs/plan.md`).
+- Pipeline **sudah dijalankan nyata** terhadap dataset asli (`ulasan_fix.json`, 995 ulasan) — `ml/run_lda.py` dan `ml/run_bertopic.py` jalan lewat `ml/.venv` (lihat `ml/requirements.txt`), hasil run aktif tersimpan di DB (LDA 6 topik, BERTopic 2 topik). Belum dijalankan: mode `--search` (K=3..10) dan ≥3 seed untuk melengkapi bagian "Titik K terpilih" di `docs/evaluation-notes.md`.
+- `docs/evaluation-notes.md` sudah diisi dari hasil run nyata (§3-5), bukan lagi placeholder penuh — bagian interpretabilitas masih menunggu ≥2 penilai isi form rating di dashboard.
 - `docs/` ada di `.gitignore` (keputusan sadar, bukan bug) — artinya `overview.md`, `plan.md`, `feature-documentation.md`, `evaluation-notes.md` **tidak ikut ter-commit**. Jika dosen butuh dokumen ini di repo yang dinilai, keluarkan baris `/docs/` dari `.gitignore` atau commit dokumen itu secara eksplisit.
 - Penyamaran nama dosen/staf (`App\Support\NamesMasker::maskStaffMentions`) adalah heuristik berbasis kata sapaan (Dosen/Pak/Bu/Prof) karena tidak ada direktori staf terverifikasi — lihat `docs/overview.md` §14 Pertanyaan Terbuka.
+- **Tanggal ulasan (`estimated_date`) adalah perkiraan**, bukan tanggal pasti — diparse dari waktu relatif Google Maps saat crawling, meleset beberapa hari s.d. minggu (lihat `docs/feature-documentation.md` §10). Filter periode di dashboard (`?period=30d|90d|180d|365d`) mewarisi ketidakpastian ini.
+- BERTopic hanya menghasilkan 2 topik pada dataset `ulasan_fix.json` (dicoba 6 kombinasi parameter, hasil identik) — temuan data asli (korpus lebih homogen secara semantik), bukan bug. Lihat `docs/feature-documentation.md` §10 dan `docs/evaluation-notes.md` §4.
 
 ## Struktur kode penting
 

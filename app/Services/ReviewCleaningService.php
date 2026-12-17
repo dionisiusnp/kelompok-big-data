@@ -53,6 +53,7 @@ class ReviewCleaningService
                 if (OwnerReplyDetector::isReply($raw->text)) {
                     ReviewClean::create([
                         'raw_id' => $raw->id,
+                        'estimated_date' => $raw->estimated_date,
                         'text_clean' => null,
                         'text_light' => null,
                         'rating' => $raw->rating,
@@ -73,6 +74,7 @@ class ReviewCleaningService
 
                     ReviewClean::create([
                         'raw_id' => $raw->id,
+                        'estimated_date' => $raw->estimated_date,
                         'text_clean' => null,
                         'text_light' => $textLight !== '' ? $textLight : null,
                         'rating' => $raw->rating,
@@ -91,6 +93,7 @@ class ReviewCleaningService
 
                     ReviewClean::create([
                         'raw_id' => $raw->id,
+                        'estimated_date' => $raw->estimated_date,
                         'text_clean' => $textClean,
                         'text_light' => $textLight,
                         'rating' => $raw->rating,
@@ -112,6 +115,7 @@ class ReviewCleaningService
 
                 ReviewClean::create([
                     'raw_id' => $raw->id,
+                        'estimated_date' => $raw->estimated_date,
                     'text_clean' => $textClean,
                     'text_light' => $textLight,
                     'rating' => $raw->rating,

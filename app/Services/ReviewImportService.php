@@ -76,6 +76,11 @@ class ReviewImportService
                     'rating' => $ratingToStore,
                     'text' => $text,
                     'avatar_url' => $avatarUrl,
+                    'review_id' => $row['reviewId'] ?? null,
+                    'date_text' => $row['date'] ?? null,
+                    'duration_value' => is_numeric($row['durationValue'] ?? null) ? (int) $row['durationValue'] : null,
+                    'duration_unit' => $this->resolveDurationUnit($row['durationUnit'] ?? null),
+                    'estimated_date' => $this->resolveEstimatedDate($row['estimatedDate'] ?? null),
                 ]);
 
                 if ($isInvalidRating) {
@@ -114,5 +119,23 @@ class ReviewImportService
         }
 
         return [(int) $rating, false];
+    }
+
+    private function resolveDurationUnit(mixed $unit): ?string
+    {
+        return in_array($unit, ['day', 'week', 'month', 'year'], true) ? $unit : null;
+    }
+
+    private function resolveEstimatedDate(mixed $date): ?string
+    {
+        if (! is_string($date) || $date === '') {
+            return null;
+        }
+
+        try {
+            return \Carbon\Carbon::parse($date)->toDateString();
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }

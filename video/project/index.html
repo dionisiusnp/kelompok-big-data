@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0f1115;
+        --ink: #ffffff;
+        --teal: #0f766e;
+        --amber: #b45309;
+        --font-display: Inter, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .bg-image {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: contain;
+        background: #1f2421;
+      }
+      .caption-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 1920px;
+        padding: 36px 72px 48px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.6) 55%, transparent 100%);
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .text-slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 110px 150px;
+      }
+      .text-slide.teal { background: var(--teal); }
+      .text-slide.amber { background: var(--amber); }
+      .text-slide.dark { background: #1f2421; }
+      .text-slide h2 {
+        font-size: 68px;
+        font-weight: 800;
+        margin-bottom: 40px;
+        letter-spacing: -0.01em;
+      }
+      .text-slide .label {
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.8;
+        margin-bottom: 16px;
+      }
+      .text-slide ul {
+        font-size: 38px;
+        line-height: 1.9;
+        padding-left: 44px;
+      }
+      .text-slide p {
+        font-size: 38px;
+        line-height: 1.6;
+        max-width: 1500px;
+      }
+      .text-slide table {
+        font-size: 32px;
+        border-collapse: collapse;
+        margin-top: 24px;
+        width: 100%;
+      }
+      .text-slide td, .text-slide th {
+        padding: 14px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        text-align: left;
+      }
+      .text-slide th { opacity: 0.75; font-size: 28px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .highlight { color: #fde68a; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="342.2"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- ===== SCENE 1 — Pembuka (0 - 19.731746) ===== -->
+      <img
+        id="img-s1"
+        class="clip bg-image"
+        data-start="0"
+        data-duration="19.731746"
+        data-track-index="0"
+        data-track-kind="graphics"
+        src="assets/images/scene03_compare.png"
+      />
+      <div id="cap-s1" class="clip caption-bar" data-start="0" data-duration="19.731746" data-track-index="1" data-track-kind="captions">
+        Paparan Kemajuan Proyek Big Data — Pertemuan 12<br />
+        <span style="font-weight:400; font-size: 28px; opacity:0.85;">Dashboard Pola Keluhan Ulasan Google Maps, Universitas Dinamika</span>
+      </div>
+
+      <!-- ===== SCENE 2 — Pengantar Revisi (19.731746 - 43.614558) ===== -->
+      <div id="slide-s2" class="clip text-slide dark" data-start="19.731746" data-duration="23.882812" data-track-index="0" data-track-kind="graphics">
+        <div class="label">Revisi Pertemuan 11</div>
+        <h2>3 Catatan Dosen</h2>
+        <ul>
+          <li>Tanggal ulasan untuk filter periode</li>
+          <li>Pengaruh emoji terhadap LDA &amp; BERTopic</li>
+          <li>Rating tidak selaras dengan isi ulasan</li>
+        </ul>
+      </div>
+
+      <!-- ===== SCENE 3 — Demo Dashboard (43.614558 - 89.777551) ===== -->
+      <img id="img-s3a" class="clip bg-image" data-start="43.614558" data-duration="20" data-track-index="0" data-track-kind="graphics" src="assets/images/scene03_compare.png" />
+      <img id="img-s3b" class="clip bg-image" data-start="63.614558" data-duration="13" data-track-index="0" data-track-kind="graphics" src="assets/images/scene03_lda.png" />
+      <img id="img-s3c" class="clip bg-image" data-start="76.614558" data-duration="13.162993" data-track-index="0" data-track-kind="graphics" src="assets/images/scene03_bertopic.png" />
+      <div id="cap-s3" class="clip caption-bar" data-start="43.614558" data-duration="46.162993" data-track-index="1" data-track-kind="captions">
+        Progress Pertemuan 12 — 976 ulasan → 486 teks bersih → <span class="highlight">6 topik LDA</span> / <span class="highlight">4 topik + outlier BERTopic</span>
+      </div>
+
+      <!-- ===== SCENE 4 — Demo Admin Panel (89.777551 - 115.910340) ===== -->
+      <img id="img-s4a" class="clip bg-image" data-start="89.777551" data-duration="15" data-track-index="0" data-track-kind="graphics" src="assets/images/scene04_admin_top.png" />
+      <img id="img-s4b" class="clip bg-image" data-start="104.777551" data-duration="11.132789" data-track-index="0" data-track-kind="graphics" src="assets/images/scene04_help_modal.png" />
+      <div id="cap-s4" class="clip caption-bar" data-start="89.777551" data-duration="26.132789" data-track-index="1" data-track-kind="captions">
+        Admin Panel — jalankan seluruh pipeline tanpa command line, lengkap panduan metode
+      </div>
+
+      <!-- ===== SCENE 5 — Demo Pipeline Trace (115.910340 - 141.365669) ===== -->
+      <img id="img-s5" class="clip bg-image" data-start="115.910340" data-duration="25.455329" data-track-index="0" data-track-kind="graphics" src="assets/images/scene05_pipeline.png" />
+      <div id="cap-s5" class="clip caption-bar" data-start="115.910340" data-duration="25.455329" data-track-index="1" data-track-kind="captions">
+        Alur Data — telusuri 1 ulasan dari data mentah sampai hasil topik di dashboard
+      </div>
+
+      <!-- ===== SCENE 6 — Catatan 1: Tanggal Ulasan (141.365669 - 206.442268) ===== -->
+      <div id="slide-s6" class="clip text-slide teal" data-start="141.365669" data-duration="65.076599" data-track-index="0" data-track-kind="graphics">
+        <div class="label">Catatan 1</div>
+        <h2>Tanggal Ulasan untuk Filter Periode</h2>
+        <p>Dataset JSON (crawling 28 Oktober) — kolom <span class="highlight">tanggal kosong untuk seluruh 976 baris</span>.</p>
+        <ul style="margin-top: 28px;">
+          <li>Google Places API resmi — maksimal 5 ulasan terbaru saja</li>
+          <li>Scraping ulang — tanggal cuma perkiraan relatif, risiko tidak konsisten dengan data training</li>
+          <li>Terima keterbatasan — sesuai cakupan awal proyek</li>
+        </ul>
+        <p style="margin-top: 28px; font-weight: 700;">Status: belum diterapkan, akan didiskusikan dengan dosen.</p>
+      </div>
+
+      <!-- ===== SCENE 7 — Catatan 2: Dampak Emoji (206.442268 - 263.945261) ===== -->
+      <div id="slide-s7" class="clip text-slide amber" data-start="206.442268" data-duration="57.502993" data-track-index="0" data-track-kind="graphics">
+        <div class="label">Catatan 2</div>
+        <h2>Dampak Emoji ke LDA &amp; BERTopic</h2>
+        <table>
+          <tr><th>Metode</th><th>Dampak Emoji</th></tr>
+          <tr><td>LDA</td><td>Tidak ada — emoji dibuang total sebelum tokenisasi</td></tr>
+          <tr><td>BERTopic (rata-rata 5 sampel)</td><td>Kecil — cosine similarity <span class="highlight">0,9661</span></td></tr>
+          <tr><td>BERTopic (kasus 🍎 + "apple")</td><td>Signifikan — similarity turun ke <span class="highlight">0,8525</span></td></tr>
+        </table>
+        <p style="margin-top: 28px;">Emoji dekoratif hampir tak berpengaruh; emoji yang menguatkan kata di kalimat yang sama bisa mempengaruhi makna embedding.</p>
+      </div>
+
+      <!-- ===== SCENE 8 — Catatan 3: Rating-Teks Mismatch (263.945261 - 326.524671) ===== -->
+      <img id="img-s8a" class="clip bg-image" data-start="263.945261" data-duration="30" data-track-index="0" data-track-kind="graphics" src="assets/images/scene08_mismatch.png" />
+      <img id="img-s8b" class="clip bg-image" data-start="293.945261" data-duration="32.579410" data-track-index="0" data-track-kind="graphics" src="assets/images/scene08_pipeline_badge.png" />
+      <div id="cap-s8" class="clip caption-bar" data-start="263.945261" data-duration="62.579410" data-track-index="1" data-track-kind="captions">
+        Catatan 3 — <span class="highlight">94 ulasan</span> rating ≥4★ teks ≤2 kata, <span class="highlight">2 ulasan</span> teks kosong. Ditandai transparan, bukan dihapus.
+      </div>
+
+      <!-- ===== SCENE 9 — Penutup (326.524671 - 342.146893) ===== -->
+      <div id="slide-s9" class="clip text-slide dark" data-start="326.524671" data-duration="15.622222" data-track-index="0" data-track-kind="graphics">
+        <div class="label">Pertemuan 12</div>
+        <h2>Terima Kasih</h2>
+        <p>Pipeline lengkap · Admin Panel · Alur Data transparan</p>
+      </div>
+
+      <!-- ===== AUDIO ===== -->
+      <audio id="aud-s1" class="clip" data-start="0" data-duration="19.731746" data-track-index="2" data-volume="1" src="assets/audio/scene01.wav"></audio>
+      <audio id="aud-s2" class="clip" data-start="19.731746" data-duration="23.882812" data-track-index="2" data-volume="1" src="assets/audio/scene02.wav"></audio>
+      <audio id="aud-s3" class="clip" data-start="43.614558" data-duration="46.162993" data-track-index="2" data-volume="1" src="assets/audio/scene03.wav"></audio>
+      <audio id="aud-s4" class="clip" data-start="89.777551" data-duration="26.132789" data-track-index="2" data-volume="1" src="assets/audio/scene04.wav"></audio>
+      <audio id="aud-s5" class="clip" data-start="115.910340" data-duration="25.455329" data-track-index="2" data-volume="1" src="assets/audio/scene05.wav"></audio>
+      <audio id="aud-s6" class="clip" data-start="141.365669" data-duration="65.076599" data-track-index="2" data-volume="1" src="assets/audio/scene06.wav"></audio>
+      <audio id="aud-s7" class="clip" data-start="206.442268" data-duration="57.502993" data-track-index="2" data-volume="1" src="assets/audio/scene07.wav"></audio>
+      <audio id="aud-s8" class="clip" data-start="263.945261" data-duration="62.579410" data-track-index="2" data-volume="1" src="assets/audio/scene08.wav"></audio>
+      <audio id="aud-s9" class="clip" data-start="326.524671" data-duration="15.622222" data-track-index="2" data-volume="1" src="assets/audio/scene09.wav"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

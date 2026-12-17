@@ -18,6 +18,15 @@ class ReviewRaw extends Model
         'rating',
         'text',
         'avatar_url',
+        'review_id',
+        'date_text',
+        'duration_value',
+        'duration_unit',
+        'estimated_date',
+    ];
+
+    protected $casts = [
+        'estimated_date' => 'date',
     ];
 
     public function batch(): BelongsTo

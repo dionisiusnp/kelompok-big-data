@@ -194,4 +194,65 @@ class ImportReviewsTest extends TestCase
 
         @unlink($tmp);
     }
+
+    public function test_positive_date_fields_parsed_from_new_crawl_format(): void
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'dated').'.json';
+        file_put_contents($tmp, json_encode(['reviews' => [
+            [
+                'index' => 1, 'name' => 'A', 'rating' => 5, 'text' => 'Bagus sekali',
+                'reviewId' => 'abc123', 'date' => '9 bulan lalu',
+                'durationValue' => 9, 'durationUnit' => 'month', 'estimatedDate' => '2026-03-14',
+            ],
+        ]]));
+
+        app(ReviewImportService::class)->import($tmp);
+
+        $raw = ReviewRaw::first();
+        $this->assertSame('abc123', $raw->review_id);
+        $this->assertSame('9 bulan lalu', $raw->date_text);
+        $this->assertSame(9, $raw->duration_value);
+        $this->assertSame('month', $raw->duration_unit);
+        $this->assertSame('2026-03-14', $raw->estimated_date->toDateString());
+
+        @unlink($tmp);
+    }
+
+    public function test_negative_old_format_without_date_fields_still_imports_cleanly(): void
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'nodate').'.json';
+        file_put_contents($tmp, json_encode(['reviews' => [
+            ['index' => 1, 'name' => 'A', 'rating' => 5, 'text' => 'Bagus'],
+        ]]));
+
+        app(ReviewImportService::class)->import($tmp);
+
+        $raw = ReviewRaw::first();
+        $this->assertNull($raw->review_id);
+        $this->assertNull($raw->date_text);
+        $this->assertNull($raw->duration_value);
+        $this->assertNull($raw->duration_unit);
+        $this->assertNull($raw->estimated_date);
+
+        @unlink($tmp);
+    }
+
+    public function test_edge_invalid_duration_unit_and_malformed_date_stored_as_null(): void
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'baddate').'.json';
+        file_put_contents($tmp, json_encode(['reviews' => [
+            [
+                'index' => 1, 'name' => 'A', 'rating' => 5, 'text' => 'Oke',
+                'durationUnit' => 'decade', 'estimatedDate' => 'not-a-date',
+            ],
+        ]]));
+
+        app(ReviewImportService::class)->import($tmp);
+
+        $raw = ReviewRaw::first();
+        $this->assertNull($raw->duration_unit);
+        $this->assertNull($raw->estimated_date);
+
+        @unlink($tmp);
+    }
 }

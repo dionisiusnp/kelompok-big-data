@@ -17,10 +17,12 @@ class ReviewClean extends Model
         'is_reply_removed',
         'quality_flag',
         'rating_text_signal',
+        'estimated_date',
     ];
 
     protected $casts = [
         'is_reply_removed' => 'boolean',
+        'estimated_date' => 'date',
     ];
 
     public function raw(): BelongsTo

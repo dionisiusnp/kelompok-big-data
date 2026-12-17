@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "historyId": "fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd",
+  "currentRevision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/41/41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/a5/a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/images/scene03_bertopic.png": {
+      "hash": "ad10cc7131e0758174145a626404b8fbe981e3cd3fb0823525f415997b000eb7",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/ad/ad10cc7131e0758174145a626404b8fbe981e3cd3fb0823525f415997b000eb7"
+    },
+    "assets/images/scene03_compare.png": {
+      "hash": "effb7f7558d051f27abd19117a545b31b65011243c550ce12eed2062b4a0dab3",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/ef/effb7f7558d051f27abd19117a545b31b65011243c550ce12eed2062b4a0dab3"
+    },
+    "assets/images/scene03_lda.png": {
+      "hash": "4dd4342fa59f0c142fa1ca4de77caae7bed33693340ba0ef41dacb30d99527d9",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/4d/4dd4342fa59f0c142fa1ca4de77caae7bed33693340ba0ef41dacb30d99527d9"
+    },
+    "assets/images/scene04_admin_top.png": {
+      "hash": "e11516c11c0daddfd9265243e83bc4ccbe99cb6bcc2a3ab4214b6b948197182c",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/e1/e11516c11c0daddfd9265243e83bc4ccbe99cb6bcc2a3ab4214b6b948197182c"
+    },
+    "assets/images/scene04_help_modal.png": {
+      "hash": "ecb13fbd1e49115ce63f0023097b91789c11cd7350db7644b3d42e669335991b",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/ec/ecb13fbd1e49115ce63f0023097b91789c11cd7350db7644b3d42e669335991b"
+    },
+    "assets/images/scene05_pipeline.png": {
+      "hash": "35ac27a5f998d78ee6581dde62b308ca2c8beaf944ba283271c04ba723c9e231",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/35/35ac27a5f998d78ee6581dde62b308ca2c8beaf944ba283271c04ba723c9e231"
+    },
+    "assets/images/scene08_mismatch.png": {
+      "hash": "e11516c11c0daddfd9265243e83bc4ccbe99cb6bcc2a3ab4214b6b948197182c",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/e1/e11516c11c0daddfd9265243e83bc4ccbe99cb6bcc2a3ab4214b6b948197182c"
+    },
+    "assets/images/scene08_pipeline_badge.png": {
+      "hash": "e51bb6b6db91086d856aefba91e11b27f22370c9e03dcbc1091bf88854ae6f93",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/e5/e51bb6b6db91086d856aefba91e11b27f22370c9e03dcbc1091bf88854ae6f93"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "38dd3daea93e50dbf7ffd819eb3159c7e305a8f20907b2da8866a5a72e23de5e",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/38/38dd3daea93e50dbf7ffd819eb3159c7e305a8f20907b2da8866a5a72e23de5e"
+    },
+    "meta.json": {
+      "hash": "933b5585e5ff5bdb52bfcf6b595caeb62a69300c45b89d36e616c4dc722ea86c",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/93/933b5585e5ff5bdb52bfcf6b595caeb62a69300c45b89d36e616c4dc722ea86c"
+    },
+    "package.json": {
+      "hash": "59c47ec731d13d54883ac03006a4510e8b4f16092ae94d9a7a0cd24ee5f2473b",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/59/59c47ec731d13d54883ac03006a4510e8b4f16092ae94d9a7a0cd24ee5f2473b"
+    },
+    "assets/audio/scene01.wav": {
+      "hash": "31fe0401d980167e38274c1d73cf4e0b9a0b6b382a8ae7ac1613a42517bd8ddc",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/31/31fe0401d980167e38274c1d73cf4e0b9a0b6b382a8ae7ac1613a42517bd8ddc"
+    },
+    "assets/audio/scene02.wav": {
+      "hash": "5e9f80802e7804e2080ee94d1bd92ff8680ea275515c690802de6d1179cb9460",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/5e/5e9f80802e7804e2080ee94d1bd92ff8680ea275515c690802de6d1179cb9460"
+    },
+    "assets/audio/scene03.wav": {
+      "hash": "549c4d1533116005c27a492544de4ecf499f03773a39ed56487258c4f60bd3cf",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/54/549c4d1533116005c27a492544de4ecf499f03773a39ed56487258c4f60bd3cf"
+    },
+    "assets/audio/scene04.wav": {
+      "hash": "1e5d2a15d47192d8e5fff64d7361a90a5be9ed5169f71e0fa0c38a2b2cf0c958",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/1e/1e5d2a15d47192d8e5fff64d7361a90a5be9ed5169f71e0fa0c38a2b2cf0c958"
+    },
+    "assets/audio/scene05.wav": {
+      "hash": "4d1f096467844ca7e0c0e2246a72023902dea124dbf38d801aa3fffaa4adc6e1",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/4d/4d1f096467844ca7e0c0e2246a72023902dea124dbf38d801aa3fffaa4adc6e1"
+    },
+    "assets/audio/scene06.wav": {
+      "hash": "0be1bf148bc431d7f97923626ad0db6c5f5ca98b7d1a422853e726079f800114",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/0b/0be1bf148bc431d7f97923626ad0db6c5f5ca98b7d1a422853e726079f800114"
+    },
+    "assets/audio/scene07.wav": {
+      "hash": "5db4d8d0ff1a1a2b2e91f33409d09f719974245bb1f4eec7b0fb2df987d44ee6",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/5d/5db4d8d0ff1a1a2b2e91f33409d09f719974245bb1f4eec7b0fb2df987d44ee6"
+    },
+    "assets/audio/scene08.wav": {
+      "hash": "80a8beb5750a057ed09b91d28f84ca956761f41913a964552f5876541986a705",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/80/80a8beb5750a057ed09b91d28f84ca956761f41913a964552f5876541986a705"
+    },
+    "assets/audio/scene09.wav": {
+      "hash": "00b52e2171acd5972514a5cd204026730806f5e15c2b05546cdb61d7921dcf2e",
+      "content": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/00/00b52e2171acd5972514a5cd204026730806f5e15c2b05546cdb61d7921dcf2e"
+    }
+  },
+  "revisions": {
+    "6431ea35-ba8a-458a-8d45-653da48f6959": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797177847831,
+      "endedAt": 1797177847832,
+      "files": {
+        "index.html": {
+          "before": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/5e/5e8bf595ec3de6d8735c0793a06f95284bfc9f8ac682666ff4d53052a53fa0b2",
+          "after": "/Users/dionisiusnp/.cache/hyperframes/history/fbe5f1fc-7341-49fc-8b0f-c99020f2fcdd/blobs/38/38dd3daea93e50dbf7ffd819eb3159c7e305a8f20907b2da8866a5a72e23de5e"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "c3703075-192c-43d7-91c6-8fcd640b47ae"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "c3703075-192c-43d7-91c6-8fcd640b47ae",
+        "scope": "project",
+        "report": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/checks/c3703075-192c-43d7-91c6-8fcd640b47ae.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797177818176,
+        "contentHash": "e8543e5b1ace87fcb53490d6ac5e649fb60595e8bc804905463e6decbd85c38e",
+        "revision": null,
+        "inputFingerprint": "418ef144a015788a1d212828cd5f422c51c514820e502f36b020249e85b82456",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+      "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-9"
+    },
+    "revisions": {
+      "6431ea35-ba8a-458a-8d45-653da48f6959": [
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-0",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-00-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854935,
+          "contentHash": "3c5b64aff82b209c3c0b5618ecf54916909c8f319edd4e70ea4e1f4e3ab3e2a3",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-1",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-01-at-30s.png",
+          "time": 30,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854935,
+          "contentHash": "258d07d407614a92ae6cadfb5d46701e16ae372c8b0798d2d0c6d89ba8faceef",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-2",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-02-at-60s.png",
+          "time": 60,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "0aa3c28660ed35e73aab192f7160cdab3bc674ec768f76b634f0c2034d9510d0",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-3",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-03-at-100s.png",
+          "time": 100,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "2be4724230470bd9f6ff6ccd3cf1d030095f3017263991457ece0eb5a101fb58",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-4",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-04-at-130s.png",
+          "time": 130,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "f50b766f7828144d967602329b5ba7b8e849c0bf4b3c8abcbb42345263325e42",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-5",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-05-at-170s.png",
+          "time": 170,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "ad21e1c67bf354ab4451ad33d722525d88da8c47ee142105897680f8a899120b",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-6",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-06-at-230s.png",
+          "time": 230,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "a32f5ce01b166b388e792c96c585b6f9de8f3e1a4dfdc527084ebd947d4aac17",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-7",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-07-at-290s.png",
+          "time": 290,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "e948e3f2b21cd9bb5c84a414155422b9e196a1358414f54b149b804e06dfeaa9",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-8",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-08-at-330s.png",
+          "time": 330,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "e7200a46cb092d8783819ff55856f6c085aa0a18660c5169b0ed9e1341894b58",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "7cb01392-12e0-461b-9ef0-f564fd06d1ad-9",
+          "image": "/Users/dionisiusnp/Sites/kelompok-big-data/video/project/.hyperframes/artifacts/snapshots/dc4aec84-cf07-489b-94ec-8f8b38cf9bb0/frame-09-at-341.95s.png",
+          "time": 341.95,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797177854936,
+          "contentHash": "e7200a46cb092d8783819ff55856f6c085aa0a18660c5169b0ed9e1341894b58",
+          "revision": "6431ea35-ba8a-458a-8d45-653da48f6959",
+          "inputFingerprint": "2dc2833d02d758127d05b1b24bde90b1b6f247facc27e4ec10432f98b66e64ca",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "6da1919b-9886-4902-94f6-9e157cd5d804",
+      "completedAt": 1797178173466,
+      "output": "/Users/dionisiusnp/Sites/kelompok-big-data/video/output/progress-uas-pertemuan-12.mp4",
+      "status": "completed",
+      "revision": "6431ea35-ba8a-458a-8d45-653da48f6959"
+    },
+    "retainedRevisions": [
+      "6431ea35-ba8a-458a-8d45-653da48f6959"
+    ]
+  }
+}

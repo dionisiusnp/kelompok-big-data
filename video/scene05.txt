@@ -1,0 +1,1 @@
+Fitur ini kami sebut Alur Data. Satu ulasan ditelusuri dari data mentah, tahap cleaning, masuk korpus, sampai hasil topik di dashboard. Ini penting supaya proses pemodelan tidak jadi kotak hitam — setiap perubahan teks, setiap keputusan apakah suatu ulasan dipakai atau dikeluarkan dari model, bisa dilihat alasannya secara langsung.

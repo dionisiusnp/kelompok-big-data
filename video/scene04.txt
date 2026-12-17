@@ -1,0 +1,1 @@
+Kami juga membangun admin panel supaya seluruh pipeline bisa dijalankan ulang tanpa command line: import dataset, cleaning, membangun korpus, sampai menjalankan training LDA dan BERTopic, semuanya lewat form di halaman ini. Ada juga panduan metode — tombol tanda tanya ini membuka penjelasan lengkap cara kerja LDA dan BERTopic beserta istilah-istilahnya.

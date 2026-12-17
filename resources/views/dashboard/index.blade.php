@@ -36,9 +36,32 @@
       <div style="font-size:14px; color:#6B7280;">Universitas Dinamika · Perbandingan LDA dan BERTopic</div>
     </div>
     <div style="display:flex; gap:4px; background:#FFFFFF; border:1px solid #E5E3DD; border-radius:999px; padding:4px;">
-      <a href="?view=lda"><button class="toggle-btn" style="{{ $view === 'lda' ? 'background:#0F766E;color:#fff;' : 'background:transparent;color:#6B7280;' }}">LDA</button></a>
-      <a href="?view=bertopic"><button class="toggle-btn" style="{{ $view === 'bertopic' ? 'background:#B45309;color:#fff;' : 'background:transparent;color:#6B7280;' }}">BERTopic</button></a>
-      <a href="?view=compare"><button class="toggle-btn" style="{{ $view === 'compare' ? 'background:#475569;color:#fff;' : 'background:transparent;color:#6B7280;' }}">Bandingkan Keduanya</button></a>
+      <a href="?view=lda&period={{ $period }}"><button class="toggle-btn" style="{{ $view === 'lda' ? 'background:#0F766E;color:#fff;' : 'background:transparent;color:#6B7280;' }}">LDA</button></a>
+      <a href="?view=bertopic&period={{ $period }}"><button class="toggle-btn" style="{{ $view === 'bertopic' ? 'background:#B45309;color:#fff;' : 'background:transparent;color:#6B7280;' }}">BERTopic</button></a>
+      <a href="?view=compare&period={{ $period }}"><button class="toggle-btn" style="{{ $view === 'compare' ? 'background:#475569;color:#fff;' : 'background:transparent;color:#6B7280;' }}">Bandingkan Keduanya</button></a>
+    </div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span style="font-size:13px; color:#6B7280; font-weight:600;">Periode:</span>
+      @php
+        $periodOptions = [
+          'all' => 'Semua waktu',
+          '30d' => '30 hari terakhir',
+          '90d' => '90 hari terakhir',
+          '180d' => '6 bulan terakhir',
+          '365d' => '1 tahun terakhir',
+        ];
+      @endphp
+      @foreach($periodOptions as $key => $labelText)
+        <a href="?view={{ $view }}&period={{ $key }}">
+          <button class="toggle-btn" style="padding:6px 14px; font-size:12px; {{ $period === $key ? 'background:#1F2421;color:#fff;' : 'background:#FFFFFF;color:#6B7280;border:1px solid #E5E3DD;' }}">{{ $labelText }}</button>
+        </a>
+      @endforeach
+    </div>
+    <div style="font-size:12px; color:#9CA3AF; max-width:420px;">
+      ⓘ Tanggal hasil estimasi dari waktu relatif Google Maps ("9 bulan lalu"), meleset beberapa hari–minggu — bukan tanggal pasti.
     </div>
   </div>
 

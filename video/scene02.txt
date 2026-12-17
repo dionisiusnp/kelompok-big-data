@@ -1,0 +1,1 @@
+Di pertemuan ke-11, ada tiga catatan dari dosen: pertama, soal data tanggal ulasan untuk filter periode; kedua, soal pengaruh emoji terhadap LDA dan BERTopic; dan ketiga, soal pengaruh rating yang tidak selaras dengan isi ulasan. Ketiganya sudah kami tindaklanjuti, dan akan kami tunjukkan satu per satu.

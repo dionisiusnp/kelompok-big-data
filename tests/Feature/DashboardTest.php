@@ -286,4 +286,81 @@ class DashboardTest extends TestCase
 
         $response->assertSee('versi dataset yang berbeda');
     }
+
+    public function test_positive_period_filter_recomputes_cards_and_topic_share(): void
+    {
+        $batch = ImportBatch::create([
+            'filename' => 'dated.json', 'checksum_sha256' => str_repeat('c', 64),
+            'total_rows' => 4, 'accepted' => 4, 'rejected' => 0, 'status' => 'completed',
+        ]);
+        $dataset = DatasetVersion::create(['snapshot_at' => now(), 'n_reviews_clean' => 4, 'n_lda_docs' => 4, 'n_bertopic_docs' => 4]);
+
+        // 2 recent (within 30 days), 2 old (over a year ago)
+        $cleanIds = [];
+        foreach ([now()->subDays(5), now()->subDays(10), now()->subYears(2), now()->subYears(3)] as $i => $date) {
+            $raw = ReviewRaw::create([
+                'batch_id' => $batch->id, 'source_index' => $i, 'rating' => 5,
+                'text' => "Ulasan tanggal {$i}", 'estimated_date' => $date->toDateString(),
+            ]);
+            $clean = ReviewClean::create([
+                'raw_id' => $raw->id, 'text_clean' => "ulasan tanggal {$i}", 'text_light' => "Ulasan tanggal {$i}",
+                'rating' => 5, 'quality_flag' => 'ok', 'estimated_date' => $date->toDateString(),
+            ]);
+            $cleanIds[] = $clean->id;
+        }
+
+        $run = TopicRun::create([
+            'algorithm' => 'lda', 'params' => [], 'seed' => 1,
+            'dataset_version_id' => $dataset->id, 'metrics' => [], 'status' => 'completed', 'is_active' => true,
+        ]);
+        $topic = Topic::create(['run_id' => $run->id, 'topic_no' => 0, 'keywords' => ['bagus'], 'share_pct' => 100.0]);
+        foreach ($cleanIds as $cleanId) {
+            TopicDocument::create(['run_id' => $run->id, 'clean_id' => $cleanId, 'topic_id' => $topic->id]);
+        }
+
+        $all = $this->get('/?view=lda&period=all');
+        $recent = $this->get('/?view=lda&period=30d');
+
+        $all->assertOk();
+        $all->assertSee('>4<', false); // total_ulasan = 4 when unfiltered
+
+        $recent->assertOk();
+        $recent->assertSee('>2<', false); // only 2 reviews fall within last 30 days
+    }
+
+    public function test_negative_invalid_period_param_falls_back_to_all(): void
+    {
+        $this->seedRawReviews();
+        $dataset = DatasetVersion::create(['snapshot_at' => now(), 'n_reviews_clean' => 10, 'n_lda_docs' => 10, 'n_bertopic_docs' => 10]);
+        $cleanIds = $this->seedCleanRows();
+        $this->makeRunWithTopics('lda', $cleanIds, $dataset->id);
+        $this->makeRunWithTopics('bertopic', $cleanIds, $dataset->id);
+
+        $response = $this->get('/?view=compare&period=nonsense');
+
+        $response->assertOk();
+        $response->assertSee('Semua waktu');
+    }
+
+    public function test_edge_reviews_without_estimated_date_excluded_when_period_filter_active(): void
+    {
+        $batch = ImportBatch::create([
+            'filename' => 'nodate.json', 'checksum_sha256' => str_repeat('d', 64),
+            'total_rows' => 2, 'accepted' => 2, 'rejected' => 0, 'status' => 'completed',
+        ]);
+        $dataset = DatasetVersion::create(['snapshot_at' => now(), 'n_reviews_clean' => 2, 'n_lda_docs' => 2, 'n_bertopic_docs' => 2]);
+
+        ReviewRaw::create(['batch_id' => $batch->id, 'source_index' => 0, 'rating' => 5, 'text' => 'Ada tanggal', 'estimated_date' => now()->subDays(1)->toDateString()]);
+        ReviewRaw::create(['batch_id' => $batch->id, 'source_index' => 1, 'rating' => 5, 'text' => 'Tanpa tanggal', 'estimated_date' => null]);
+
+        $run = TopicRun::create([
+            'algorithm' => 'lda', 'params' => [], 'seed' => 1,
+            'dataset_version_id' => $dataset->id, 'metrics' => [], 'status' => 'completed', 'is_active' => true,
+        ]);
+
+        $filtered = $this->get('/?view=lda&period=30d');
+
+        $filtered->assertOk();
+        $filtered->assertSee('>1<', false); // only the dated review counts, null-date row excluded
+    }
 }
